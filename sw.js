@@ -8,3 +8,21 @@ self.addEventListener('fetch', e => {
     e.respondWith(fetch(e.request).catch(() => new Response(OFFLINE, {headers: {'Content-Type': 'text/html; charset=utf-8'}})));
   }
 });
+
+// Bildirishnomalar (push)
+self.addEventListener('push', e => {
+  let d = {};
+  try { d = e.data ? e.data.json() : {}; } catch (_) {}
+  e.waitUntil(self.registration.showNotification(d.title || 'Vocabmaster', {
+    body: d.body || '', tag: d.tag || 'vm', renotify: true,
+    icon: '/icon-192.png', badge: '/icon-192.png', data: { url: d.url || '/' }
+  }));
+});
+self.addEventListener('notificationclick', e => {
+  e.notification.close();
+  const url = (e.notification.data && e.notification.data.url) || '/';
+  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(cs => {
+    for (const c of cs) { if ('focus' in c) { c.postMessage({ go: 'friends' }); return c.focus(); } }
+    return self.clients.openWindow(url);
+  }));
+});
