@@ -1,7 +1,7 @@
 // v63
 // Internet bor bo'lsa sahifa doim tarmoqdan olinadi (eski versiya qolib ketmaydi).
 // Internet yo'q bo'lsa oxirgi saqlangan nusxa ochiladi (oflayn rejim).
-const CACHE = 'vm-v63';
+const CACHE = 'vm-v64';
 const OFFLINE = '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><body style="margin:0;display:grid;place-items:center;min-height:100vh;background:#100b20;color:#eee;font-family:sans-serif;text-align:center"><div><h2>Internet yo\'q</h2><p>Ilovani bir marta internet bilan oching, keyin oflayn ham ishlaydi.</p><button onclick="location.reload()" style="padding:12px 22px;border:0;border-radius:10px;background:#7c5cff;color:#fff;font-size:16px">Qayta urinish</button></div>';
 const STATIC = /\.(?:js|css|png|jpe?g|svg|webp|ico|woff2?|webmanifest)$/i;
 self.addEventListener('install', e => {
